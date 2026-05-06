@@ -1,0 +1,50 @@
+# ---------------------------------------------------------
+# Project: Smart Finance & Investment Analyzer
+# Author: Rahat
+# Description: Advanced tool to analyze profit margins and 
+#              investment returns using Python logic.
+# ---------------------------------------------------------
+
+def calculate_roi(initial_investment, current_value):
+    """Calculates the Return on Investment percentage."""
+    roi = ((current_value - initial_investment) / initial_investment) * 100
+    return roi
+
+def analyze_portfolio():
+    print("=== 🏦 SMART FINANCE ANALYSER v1.0 ===")
+    
+    try:
+        # Input Data
+        project_name = input("Enter Project/Asset Name: ")
+        cost = float(input(f"Enter initial cost for {project_name}: "))
+        revenue = float(input(f"Enter current revenue/value: "))
+        
+        # Calculations
+        profit = revenue - cost
+        margin = (profit / revenue) * 100 if revenue != 0 else 0
+        status = "🟢 PROFITABLE" if profit > 0 else "🔴 LOSS"
+
+        # Professional Output Formatting
+        print("\n" + "="*40)
+        print(f"📊 ANALYSIS REPORT: {project_name.upper()}")
+        print("-" * 40)
+        print(f"💰 Net Profit: {profit:,.2f} DA")
+        print(f"📈 Profit Margin: {margin:.2f}%")
+        print(f"📉 ROI: {calculate_roi(cost, revenue):.2f}%")
+        print(f"📢 Status: {status}")
+        print("="*40)
+
+        # Smart Financial Advice
+        if margin > 20:
+            print("💡 Advice: Excellent performance! Consider scaling this project.")
+        elif 0 < margin <= 20:
+            print("💡 Advice: Stable income. Try to reduce operational costs.")
+        else:
+            print("💡 Advice: High risk detected. Review your financial strategy.")
+
+    except ValueError:
+        print("❌ Error: Please enter valid numerical values for finance data.")
+
+if __name__ == "__main__":
+    analyze_portfolio()
+
